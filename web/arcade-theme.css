@@ -1,0 +1,75 @@
+/* Token Floor look: a bright family arcade. Patterned carpet, round push-button game tabs, gold token scores. Loaded after style.css. */
+@font-face { font-family: "Bungee"; src: url(fonts/bungee-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 10"; src: url(fonts/jersey-10-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+:root {
+  --carpet: #0d4b57;
+  --bg: #fff8ea; --bg2: #f2e8d2; --card: #fff; --line: #e2d4b6;
+  --ink: #1d2433; --muted: #5d6475;
+  --accent: #ffb400; --accent2: #0d7d8c; --bad: #c0560a; --good: #138a4a;
+  --o: #ff8a1f; --b: #2f7bff; --l: #7bc935; --v: #8b4dff; --y: #ffc21a;
+  --radius: 18px; color-scheme: light;
+}
+body {
+  color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--carpet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke-width='4' stroke-linecap='round' opacity='.38'%3E%3Cpath d='M14 30q10-12 20 0t20 0' stroke='%23ffc21a'/%3E%3Ccircle cx='118' cy='34' r='9' stroke='%23ff6fb0'/%3E%3Cpath d='M60 96l12 20H48z' stroke='%237bc935'/%3E%3Cpath d='M120 108l14 14M134 108l-14 14' stroke='%2363d8ff'/%3E%3Ccircle cx='28' cy='132' r='4' fill='%23b18cff' stroke='none'/%3E%3Cpath d='M92 60h18v18' stroke='%23b18cff'/%3E%3C/g%3E%3C/svg%3E");
+}
+a { color: var(--accent2); }
+.top { max-width: 760px; padding: 22px 16px 10px; }
+.logo { font-size: 30px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe27a, var(--y) 55%, #d99000); box-shadow: 0 0 0 4px #b97800, 0 5px 0 4px #7a4f00; }
+h1 { font: 28px/1.05 "Bungee", sans-serif; color: #fff; text-shadow: 0 4px 0 #062e36; letter-spacing: .5px; }
+.tag { color: #d6f3f7; text-shadow: 0 1px 2px #062e36, 0 0 6px #0d4b57; }
+.streak { background: #fff; color: var(--ink); border: 0; font-weight: 700; box-shadow: 0 4px 0 #062e36; }
+.streak b { color: var(--o); }
+.tabs { background: transparent; gap: 10px; padding: 12px 16px 16px; position: static; }
+.tabs button { --c: var(--o); background: transparent; border: 0; color: #fff; font: 12px "Bungee", sans-serif; gap: 6px; padding: 0; }
+.tabs button span { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 24px;
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.55), transparent 40%), var(--c);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 55%, #000), 0 0 0 4px rgba(255,255,255,.25); transition: transform .1s; }
+.tabs button[data-game="mastermind"] { --c: var(--b); } .tabs button[data-game="hangman"] { --c: var(--l); }
+.tabs button[data-game="cowsbulls"] { --c: var(--v); } .tabs button[data-game="stats"] { --c: var(--y); }
+.tabs button[aria-selected="true"] { background: transparent; color: var(--y); }
+.tabs button[aria-selected="true"] span { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, #000), 0 0 0 4px #fff, 0 0 18px var(--c); }
+@media (max-width: 460px) { .tabs button { font-size: 9px; } .tabs button span { width: 46px; height: 46px; font-size: 20px; } h1 { font-size: 21px; } }
+.app { background: var(--bg); border-radius: 24px; padding: 16px 18px 22px; box-shadow: 0 8px 0 #062e36; margin-bottom: 18px; }
+@media (max-width: 460px) { .app { margin: 0 10px 14px; padding: 12px 12px 18px; } }
+.seg { background: var(--bg2); border: 0; }
+.seg button { color: var(--muted); font-weight: 600; }
+.seg button.on { background: #fff; color: var(--ink); box-shadow: 0 3px 0 var(--line); }
+.ghost { background: #fff; border: 2px solid var(--line); border-radius: 12px; font-weight: 600; box-shadow: 0 3px 0 var(--line); }
+.primary { background: var(--o); color: #fff; border-radius: 14px; font: 15px "Bungee", sans-serif; box-shadow: 0 5px 0 #b35a00; }
+.howto { color: var(--muted); }
+/* Scores are game tokens */
+.pill { background: radial-gradient(circle at 35% 30%, #ffe9a3, var(--y) 60%, #d99000); border-radius: 999px; padding: 6px 16px; box-shadow: 0 0 0 3px #c58700, 0 4px 0 3px #8a5d00; color: #4a3000; }
+.pill small { color: #6b4700; font-weight: 800; }
+.pill b { font: 30px/1 "Jersey 10", sans-serif; }
+.board { background: #2a3245; border-radius: 20px; box-shadow: inset 0 4px 0 rgba(0,0,0,.35), 0 6px 0 #141a27; }
+.cell { border-radius: 12px; background: rgba(255,255,255,.07); font: clamp(26px, 9vw, 46px)/1 "Jersey 10", sans-serif; color: #fff; }
+.cell.small { font-size: clamp(22px, 7vw, 36px); }
+.cell[data-v] { box-shadow: inset 0 -5px 0 rgba(0,0,0,.18), inset 0 3px 0 rgba(255,255,255,.35); }
+.cell[data-v="2"] { background: #fff4d6; color: #5a4300; } .cell[data-v="4"] { background: #ffe08a; color: #5a4300; }
+.cell[data-v="8"] { background: #ffa53d; } .cell[data-v="16"] { background: #ff7f1f; }
+.cell[data-v="32"] { background: #ff6fb0; } .cell[data-v="64"] { background: #d94ce0; }
+.cell[data-v="128"] { background: #8b4dff; } .cell[data-v="256"] { background: #2f7bff; }
+.cell[data-v="512"] { background: #13a9c4; } .cell[data-v="1024"] { background: #5fbf2e; }
+.cell[data-v="2048"] { background: var(--y); color: #5a3a00; box-shadow: 0 0 22px var(--y); } .cell[data-v="big"] { background: #1d2433; }
+.arrows button { background: var(--b); color: #fff; border: 0; border-radius: 50%; width: 52px; height: 52px; box-shadow: 0 5px 0 #1b4fb0; }
+.mm-row, .stat, .today-item { background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+.mm-row.active { box-shadow: 0 0 0 3px var(--b); }
+.mm-row.secret { background: #eef7f8; color: var(--muted); }
+.digit, .keypad button, .keyboard button { background: #fff; border: 2px solid var(--line); color: var(--ink); box-shadow: 0 3px 0 var(--line); }
+.digit { font: 40px "Jersey 10", sans-serif; } .digit.cursor { border-color: var(--v); }
+.keyboard button.hit { background: var(--l); border-color: #4f8f1a; color: #fff; }
+.gallows .base { stroke: #b9a77f; }
+.stat b { font: 34px "Jersey 10", sans-serif; color: var(--accent2); }
+h3 { font: 15px "Bungee", sans-serif; color: var(--ink); }
+.k.exact { background: #1d2433; box-shadow: 0 0 0 2px #1d2433; } .k.near { background: #fff; box-shadow: 0 0 0 2px #1d2433; }
+.peg.hole { background: rgba(0,0,0,.08); }
+.coach { color: var(--accent2); font-weight: 600; }
+.dialog { background: var(--bg); border: 0; box-shadow: 0 8px 0 #062e36; color: var(--ink); }
+.dialog h2 { font-family: "Bungee", sans-serif; }
+.dialog p { color: var(--muted); }
+.overlay { background: rgba(6,46,54,.7); }
+footer { color: #bfe8ee; } footer a { color: #ffd65c; }
+.loading.slim { background: #fff; color: var(--ink); border: 0; }

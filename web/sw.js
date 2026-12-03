@@ -5,11 +5,11 @@
 const APP = "brain-games-arcade";
 const PYODIDE_VERSION = "dev"; // build_site.sh writes the real version here (from pyodide/package.json)
 const SHARED = "pyodide-" + PYODIDE_VERSION;
-const OWN = APP + "-files-v1";
+const OWN = APP + "-files-v2";
 const SLOW_MS = 4000;
 const OLD = ["brain-games-v1"]; // caches from the earlier version of this file
 
-const PRECACHE = ["./", "index.html", "style.css", "main.js", "pyfast.js", "arcade.py", "manifest.webmanifest", "icon.svg"]; // saved when the worker installs, so the app also opens offline
+const PRECACHE = ["./", "index.html", "style.css", "arcade-theme.css", "fonts/bungee-latin-400-normal.woff2", "fonts/jersey-10-latin-400-normal.woff2", "main.js", "pyfast.js", "arcade.py", "manifest.webmanifest", "icon.svg"]; // saved when the worker installs, so the app also opens offline
 const PY_CORE = ["pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 
 self.addEventListener("install", (e) => {
