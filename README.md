@@ -33,6 +33,17 @@ Built by combining four GeeksforGeeks Python projects:
 | [Hangman Game in Python](https://www.geeksforgeeks.org/python/hangman-game-python/) | Word guessing with topics, clues and the drawing |
 | [Cows and Bulls game](https://www.geeksforgeeks.org/python/python-cows-and-bulls-game/) | The secret-number game, with a coach that counts the numbers still possible |
 
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.svg">
+  <img src="docs/architecture/architecture-light.svg" alt="Architecture diagram of Brain Games Arcade: the player's moves go to the page, which sends each one as a JSON command to call() in arcade.py; Python runs the four games, the coach, the daily puzzles and stats, and the page keeps stats in the browser and copies results to share." width="640">
+</picture>
+
+The page draws the boards and sends every move to `arcade.py` as one JSON command through `call()`. The Python holds all the game rules, the coach, the daily puzzles and the stats, and runs in the browser through Pyodide, so nothing leaves the device.
+Every box is linked to the code it describes in the [interactive version](https://frank-ncube-portfolio.vercel.app/architecture/brain-games-arcade.html).
+The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `docs/architecture/architecture.archify.json`, checked against commit `2a80d92`.
+
 ## Files
 
 | File | What it is |
