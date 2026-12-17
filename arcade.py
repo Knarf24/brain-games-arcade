@@ -35,7 +35,7 @@ def make_rng(game: str, day: str | None = None) -> random.Random:
 
 
 class Game2048:
-    """Slide tiles, join equal numbers, reach 2048. Based on GfG '2048 Game in Python'."""
+    """Slide tiles, join equal numbers, reach 2048."""
 
     name = "2048"
     SIZE = 4
@@ -257,7 +257,7 @@ class _CodeBreaker:
 
 
 class Mastermind(_CodeBreaker):
-    """Crack the hidden colour code. Based on GfG 'Mastermind Game using Python'."""
+    """Crack the hidden colour code."""
 
     name = "mastermind"
     COLOURS = ["red", "blue", "green", "yellow", "purple", "orange"]
@@ -326,7 +326,7 @@ class Mastermind(_CodeBreaker):
 
 
 class CowsBulls(_CodeBreaker):
-    """Guess the secret number with different digits. Based on GfG 'Cows and Bulls game'."""
+    """Guess the secret number with different digits."""
 
     name = "cowsbulls"
 
@@ -479,8 +479,7 @@ HANGMAN_LIVES = 6
 
 
 class Hangman:
-    """Guess the word letter by letter before the drawing is finished.
-    Based on GfG 'Hangman Game in Python'."""
+    """Guess the word letter by letter before the drawing is finished."""
 
     name = "hangman"
 

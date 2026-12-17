@@ -24,14 +24,9 @@ What ties them together:
 All game logic is **Python** (`arcade.py`) running **inside your browser** with [Pyodide](https://pyodide.org).
 It is hosted free on GitHub Pages.
 
-Built by combining four GeeksforGeeks Python projects:
+## Tools used
 
-| GeeksforGeeks project | What it does here |
-|---|---|
-| [2048 Game in Python](https://www.geeksforgeeks.org/python/2048-game-in-python/) | The 2048 board: slide, merge, new tiles, win and game-over checks, plus undo |
-| [Mastermind Game using Python](https://www.geeksforgeeks.org/python/mastermind-game-using-python/) | The colour code game with exact and near clues, and the coach |
-| [Hangman Game in Python](https://www.geeksforgeeks.org/python/hangman-game-python/) | Word guessing with topics, clues and the drawing |
-| [Cows and Bulls game](https://www.geeksforgeeks.org/python/python-cows-and-bulls-game/) | The secret-number game, with a coach that counts the numbers still possible |
+Python (running in the browser with Pyodide), the Python standard library and JavaScript.
 
 ## How it fits together
 
